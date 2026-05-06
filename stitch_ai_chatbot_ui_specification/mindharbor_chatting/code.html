@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MindHarbor Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#424769",
+                        "inverse-primary": "#f9b17a",
+                        "secondary-fixed": "#424769",
+                        "outline": "#676f9d",
+                        "primary-fixed-dim": "#f9b17a",
+                        "primary-fixed": "#f9b17a",
+                        "secondary": "#676f9d",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#f9b17a",
+                        "surface-dim": "#2d3250",
+                        "on-primary-fixed-variant": "#2d3250",
+                        "surface": "#2d3250",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#424769",
+                        "on-secondary-container": "#ffffff",
+                        "on-primary": "#2d3250",
+                        "tertiary-fixed-dim": "#f9b17a",
+                        "on-background": "#ffffff",
+                        "on-secondary-fixed-variant": "#ffffff",
+                        "on-surface": "#ffffff",
+                        "secondary-fixed-dim": "#424769",
+                        "on-tertiary": "#2d3250",
+                        "surface-container-lowest": "#2d3250",
+                        "on-primary-container": "#2d3250",
+                        "surface-container-highest": "#676f9d",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#424769",
+                        "on-secondary-fixed": "#ffffff",
+                        "on-tertiary-fixed-variant": "#2d3250",
+                        "inverse-surface": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary": "#f9b17a",
+                        "inverse-on-surface": "#2d3250",
+                        "background": "#2d3250",
+                        "surface-variant": "#424769",
+                        "tertiary-container": "#f9b17a",
+                        "surface-container": "#424769",
+                        "surface-container-high": "#676f9d",
+                        "on-surface-variant": "#676f9d",
+                        "tertiary": "#f9b17a",
+                        "surface-tint": "#f9b17a",
+                        "secondary-container": "#424769",
+                        "on-tertiary-fixed": "#2d3250",
+                        "on-tertiary-container": "#2d3250",
+                        "on-primary-fixed": "#2d3250",
+                        "primary-container": "#f9b17a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "unit": "8px",
+                        "sm": "8px",
+                        "container-padding": "20px",
+                        "xs": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope", "sans-serif"],
+                        "label-xs": ["Manrope", "sans-serif"],
+                        "body-md": ["Manrope", "sans-serif"],
+                        "headline-md": ["Manrope", "sans-serif"],
+                        "caption-sm": ["Manrope", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "caption-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        /* Hide scrollbar for cleaner UI but keep functionality */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #424769; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface shadow-sm flex justify-between items-center w-full px-md h-16 sticky top-0 z-50 flex-shrink-0">
+<button aria-label="Menu" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors active:scale-95 duration-200 focus:outline-none">
+<span class="material-symbols-outlined text-primary text-[24px]">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-semibold text-primary">MindHarbor</h1>
+<button aria-label="User profile" class="w-10 h-10 rounded-full overflow-hidden hover:opacity-80 transition-opacity focus:outline-none active:scale-95 duration-200 border border-outline-variant/30">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A close-up portrait of a young professional woman with a calm, empathetic expression, set against a soft, well-lit modern background. The lighting is high-key and flattering, enhancing a sense of trust and psychological safety. The aesthetic perfectly matches a premium, modern corporate wellness app, utilizing soft neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdlkU86CE4c09CQFCHbEmW5j4y1H-YdMewO7D2k-9EwNPCwZ8sfaso2SsBWkO2bn3BjtpQpi8jMlom3gVaAdZhg2hmA_Fkz-MRSoRgObv9Hw4XmYjR2vcOL5uYsdkF2LByQOZUOz4pUf4AIYucFaFOlx6dMOySj2w9iHjUOsEG-EfTLv2aM3NEkvztwFPC2Q3swdqOu0w6AdT-g6dG_-E-h02pvJOAZIXQyttitM0riPc_XtN2CKMeL-08vLjKr7SNw8Iyg5NeVQCm"/>
+</button>
+</header>
+<!-- Main Chat Canvas -->
+<main class="flex-1 overflow-y-auto w-full flex justify-center pb-24">
+<div class="w-full max-w-[768px] px-container-padding py-lg flex flex-col">
+<!-- Contextual Date Separator -->
+<div class="flex justify-center mb-6">
+<span class="bg-surface-container-low text-on-surface-variant font-caption-sm text-caption-sm px-3 py-1 rounded-full shadow-sm border border-outline-variant/20">Today</span>
+</div>
+<!-- Chat Feed Rhythmic Layout -->
+<div class="flex flex-col gap-[12px]">
+<!-- Assistant Message (Intro) -->
+<div class="flex flex-col items-start max-w-[85%] md:max-w-[75%]">
+<div class="bg-surface-container-low text-on-surface font-body-md text-body-md rounded-2xl rounded-tl-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
+                        Hello. I'm your MindHarbor assistant. How are you feeling today? Take your time, I'm here to listen.
+                    </div>
+<span class="font-caption-sm text-caption-sm text-on-surface-variant mt-1 px-1">10:00 AM</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end self-end max-w-[85%] md:max-w-[75%] mt-2">
+<div class="bg-primary-container text-on-primary font-body-md text-body-md rounded-2xl rounded-tr-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.04)]">
+                        Honestly, I'm feeling a bit overwhelmed with work lately. It's hard to switch off.
+                    </div>
+<span class="font-caption-sm text-caption-sm text-on-surface-variant mt-1 px-1">10:02 AM</span>
+</div>
+<!-- Assistant Message (Empathy & Follow-up) -->
+<div class="flex flex-col items-start max-w-[85%] md:max-w-[75%] mt-2">
+<div class="bg-surface-container-low text-on-surface font-body-md text-body-md rounded-2xl rounded-tl-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
+                        I hear you. Work can definitely pile up and create a lot of pressure, making it difficult to disconnect. Can you tell me a bit more about what specifically feels the most overwhelming right now?
+                    </div>
+<span class="font-caption-sm text-caption-sm text-on-surface-variant mt-1 px-1">10:03 AM</span>
+</div>
+<!-- User Clustered Messages (4px gap logic applied via wrapper) -->
+<div class="flex flex-col items-end self-end max-w-[85%] md:max-w-[75%] mt-2 gap-xs">
+<!-- Message 1 in cluster -->
+<div class="bg-primary-container text-on-primary font-body-md text-body-md rounded-2xl rounded-tr-[4px] rounded-br-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.04)] w-full">
+                        Just really tight deadlines and way too many meetings.
+                    </div>
+<!-- Message 2 in cluster -->
+<div class="bg-primary-container text-on-primary font-body-md text-body-md rounded-2xl rounded-tr-[4px] rounded-br-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.04)] w-full">
+                        I feel like I have no time to actually sit down and do the focused work I need to do.
+                    </div>
+<!-- Message 3 in cluster (last one, rounded corner restored) -->
+<div class="bg-primary-container text-on-primary font-body-md text-body-md rounded-2xl rounded-tr-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.04)] w-full">
+                        And now I'm having trouble sleeping because I keep thinking about it all night.
+                    </div>
+<span class="font-caption-sm text-caption-sm text-on-surface-variant mt-1 px-1 self-end">10:06 AM</span>
+</div>
+<!-- Assistant Message (Validation) -->
+<div class="flex flex-col items-start max-w-[85%] md:max-w-[75%] mt-2">
+<div class="bg-surface-container-low text-on-surface font-body-md text-body-md rounded-2xl rounded-tl-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
+                        That sounds incredibly exhausting. When your day is fragmented by meetings, finding flow state becomes nearly impossible, which naturally leads to stress carrying over into your resting hours.
+                    </div>
+</div>
+<!-- Assistant Message (Actionable/Card suggestion) - Clustered -->
+<div class="flex flex-col items-start max-w-[85%] md:max-w-[75%] mt-xs">
+<div class="bg-surface-container-low text-on-surface font-body-md text-body-md rounded-2xl rounded-tl-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.02)] w-full">
+                        We could try a quick "Boundary Setting" mental exercise, or perhaps just focus on some deep breathing to lower your heart rate right now. What feels most supportive to you?
+                        
+                        <!-- Interactive Chips within conversation -->
+<div class="flex flex-wrap gap-2 mt-4">
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface font-label-xs text-label-xs hover:bg-primary-container/10 hover:border-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                Try breathing exercise
+                            </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface font-label-xs text-label-xs hover:bg-primary-container/10 hover:border-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                Boundary Setting
+                            </button>
+</div>
+</div>
+<span class="font-caption-sm text-caption-sm text-on-surface-variant mt-1 px-1">10:07 AM</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Input Area (Level 1 Elevation) -->
+<div class="fixed bottom-0 left-0 w-full bg-surface/95 backdrop-blur-md border-t border-outline-variant/30 flex justify-center pb-safe z-40">
+<div class="w-full max-w-[768px] px-container-padding py-sm">
+<!-- Input Container -->
+<div class="flex items-end gap-2 bg-surface-container-lowest rounded-[24px] border border-outline-variant/50 p-1.5 shadow-[0_2px_4px_rgba(0,0,0,0.04)] focus-within:border-primary/50 focus-within:shadow-[0_4px_12px_rgba(0,106,106,0.08)] transition-all duration-200">
+<!-- Attachment Button -->
+<button aria-label="Attach file" class="w-10 h-10 flex flex-shrink-0 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<!-- Expanding Text Area -->
+<textarea class="flex-1 max-h-[120px] bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 py-[10px] px-2 outline-none" placeholder="Type your message..." rows="1" style="min-height: 44px;"></textarea>
+<!-- Send Button (Disabled State Visualized) -->
+<button aria-label="Send message" class="w-10 h-10 flex flex-shrink-0 items-center justify-center rounded-full bg-surface-container-high text-outline cursor-not-allowed transition-colors focus:outline-none" disabled="">
+<span class="material-symbols-outlined text-[20px] ml-0.5">send</span>
+</button>
+</div>
+<div class="text-center mt-2">
+<span class="font-caption-sm text-caption-sm text-on-surface-variant/70 text-[10px]">MindHarbor AI can make mistakes. Consider verifying important information.</span>
+</div>
+</div>
+</div>
+</body></html>

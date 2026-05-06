@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>MindHarbor Chat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#424769",
+                        "inverse-primary": "#f9b17a",
+                        "secondary-fixed": "#424769",
+                        "outline": "#676f9d",
+                        "primary-fixed-dim": "#f9b17a",
+                        "primary-fixed": "#f9b17a",
+                        "secondary": "#676f9d",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#f9b17a",
+                        "surface-dim": "#2d3250",
+                        "on-primary-fixed-variant": "#2d3250",
+                        "surface": "#2d3250",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#424769",
+                        "on-secondary-container": "#ffffff",
+                        "on-primary": "#2d3250",
+                        "tertiary-fixed-dim": "#f9b17a",
+                        "on-background": "#ffffff",
+                        "on-secondary-fixed-variant": "#ffffff",
+                        "on-surface": "#ffffff",
+                        "secondary-fixed-dim": "#424769",
+                        "on-tertiary": "#2d3250",
+                        "surface-container-lowest": "#2d3250",
+                        "on-primary-container": "#2d3250",
+                        "surface-container-highest": "#676f9d",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#424769",
+                        "on-secondary-fixed": "#ffffff",
+                        "on-tertiary-fixed-variant": "#2d3250",
+                        "inverse-surface": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary": "#f9b17a",
+                        "inverse-on-surface": "#2d3250",
+                        "background": "#2d3250",
+                        "surface-variant": "#424769",
+                        "tertiary-container": "#f9b17a",
+                        "surface-container": "#424769",
+                        "surface-container-high": "#676f9d",
+                        "on-surface-variant": "#676f9d",
+                        "tertiary": "#f9b17a",
+                        "surface-tint": "#f9b17a",
+                        "secondary-container": "#424769",
+                        "on-tertiary-fixed": "#2d3250",
+                        "on-tertiary-container": "#2d3250",
+                        "on-primary-fixed": "#2d3250",
+                        "primary-container": "#f9b17a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "unit": "8px",
+                        "sm": "8px",
+                        "container-padding": "20px",
+                        "xs": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope", "sans-serif"],
+                        "label-xs": ["Manrope", "sans-serif"],
+                        "body-md": ["Manrope", "sans-serif"],
+                        "headline-md": ["Manrope", "sans-serif"],
+                        "caption-sm": ["Manrope", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "caption-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; min-height: max(884px, 100dvh); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #424769; border-radius: 10px; }
+        
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+            height: 6px;
+            width: 6px;
+            background-color: currentColor;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 2px;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .markdown-body p { margin-bottom: 0.5em; }
+        .markdown-body p:last-child { margin-bottom: 0; }
+        .markdown-body ul { list-style-type: disc; margin-left: 1.5em; margin-bottom: 0.5em; }
+        .markdown-body ol { list-style-type: decimal; margin-left: 1.5em; margin-bottom: 0.5em; }
+        .markdown-body strong { font-weight: 700; }
+        .markdown-body em { font-style: italic; }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+    <header class="bg-surface shadow-sm flex justify-between items-center w-full px-md h-16 sticky top-0 z-50 flex-shrink-0">
+        <button aria-label="Menu" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors active:scale-95 duration-200 focus:outline-none">
+            <span class="material-symbols-outlined text-primary text-[24px]">menu</span>
+        </button>
+        <h1 class="font-headline-md text-headline-md font-semibold text-primary">MindHarbor</h1>
+        <button aria-label="User profile" class="w-10 h-10 rounded-full overflow-hidden hover:opacity-80 transition-opacity focus:outline-none active:scale-95 duration-200 border border-outline-variant/30">
+            <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdlkU86CE4c09CQFCHbEmW5j4y1H-YdMewO7D2k-9EwNPCwZ8sfaso2SsBWkO2bn3BjtpQpi8jMlom3gVaAdZhg2hmA_Fkz-MRSoRgObv9Hw4XmYjR2vcOL5uYsdkF2LByQOZUOz4pUf4AIYucFaFOlx6dMOySj2w9iHjUOsEG-EfTLv2aM3NEkvztwFPC2Q3swdqOu0w6AdT-g6dG_-E-h02pvJOAZIXQyttitM0riPc_XtN2CKMeL-08vLjKr7SNw8Iyg5NeVQCm"/>
+        </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto w-full flex justify-center pb-24" id="chat-container">
+        <div class="w-full max-w-[768px] px-container-padding py-lg flex flex-col">
+            <div class="flex justify-center mb-6">
+                <span class="bg-surface-container-low text-on-surface-variant font-caption-sm text-caption-sm px-3 py-1 rounded-full shadow-sm border border-outline-variant/20">Today</span>
+            </div>
+            
+            <div class="flex flex-col gap-[12px]" id="chat-feed">
+                <!-- Chat messages will be dynamically added here -->
+            </div>
+        </div>
+    </main>
+
+    <div class="fixed bottom-0 left-0 w-full bg-surface/95 backdrop-blur-md border-t border-outline-variant/30 flex justify-center pb-safe z-40">
+        <div class="w-full max-w-[768px] px-container-padding py-sm">
+            <div class="flex items-end gap-2 bg-surface-container-lowest rounded-[24px] border border-outline-variant/50 p-1.5 shadow-[0_2px_4px_rgba(0,0,0,0.04)] focus-within:border-primary/50 focus-within:shadow-[0_4px_12px_rgba(0,106,106,0.08)] transition-all duration-200">
+                <button aria-label="Attach file" id="attach-btn" class="w-10 h-10 flex flex-shrink-0 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors focus:outline-none">
+                    <span class="material-symbols-outlined text-[20px]">attach_file</span>
+                </button>
+                <input type="file" id="file-input" accept="image/*" class="hidden">
+                <textarea id="message-input" class="flex-1 max-h-[120px] bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 py-[10px] px-2 outline-none" placeholder="Type your message..." rows="1" style="min-height: 44px;"></textarea>
+                <button aria-label="Send message" id="send-btn" class="w-10 h-10 flex flex-shrink-0 items-center justify-center rounded-full bg-surface-container-high text-outline cursor-not-allowed transition-colors focus:outline-none" disabled>
+                    <span class="material-symbols-outlined text-[20px] ml-0.5">send</span>
+                </button>
+            </div>
+            <div class="text-center mt-2">
+                <span class="font-caption-sm text-caption-sm text-on-surface-variant/70 text-[10px]">MindHarbor AI can make mistakes. Consider verifying important information.</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatFeed = document.getElementById('chat-feed');
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+        const attachBtn = document.getElementById('attach-btn');
+        const fileInput = document.getElementById('file-input');
+        const chatContainer = document.getElementById('chat-container');
+        
+        let conversationHistory = [];
+
+        // Auto-resize textarea
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Toggle Send Button State
+        const toggleSend = () => {
+            const hasContent = messageInput.value.trim().length > 0;
+            sendBtn.disabled = !hasContent;
+            
+            if (hasContent) {
+                sendBtn.classList.remove('bg-surface-container-high', 'text-outline', 'cursor-not-allowed');
+                sendBtn.classList.add('bg-primary', 'text-on-primary');
+            } else {
+                sendBtn.classList.add('bg-surface-container-high', 'text-outline', 'cursor-not-allowed');
+                sendBtn.classList.remove('bg-primary', 'text-on-primary');
+            }
+        };
+
+        messageInput.addEventListener('input', toggleSend);
+        toggleSend();
+
+        function scrollToBottom() {
+            chatContainer.scrollTo({
+                top: chatContainer.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        function formatTime() {
+            return new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function appendUserMessage(text, isImage = false, imageUrl = null) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex flex-col items-end self-end max-w-[85%] md:max-w-[75%] mt-2';
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-primary-container text-on-primary font-body-md text-body-md rounded-2xl rounded-tr-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.04)]';
+            
+            if (isImage && imageUrl) {
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.className = 'max-w-full rounded-lg mb-2 max-h-[200px] object-cover';
+                bubble.appendChild(img);
+            }
+            
+            if (text) {
+                const textNode = document.createElement('div');
+                textNode.textContent = text;
+                bubble.appendChild(textNode);
+            }
+            
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'font-caption-sm text-caption-sm text-on-surface-variant mt-1 px-1';
+            timeSpan.textContent = formatTime();
+            
+            wrapper.appendChild(bubble);
+            wrapper.appendChild(timeSpan);
+            chatFeed.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function appendBotMessage(htmlContent) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex flex-col items-start max-w-[85%] md:max-w-[75%] mt-2 bot-message-wrapper';
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-surface-container-low text-on-surface font-body-md text-body-md rounded-2xl rounded-tl-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.02)] markdown-body';
+            bubble.innerHTML = htmlContent;
+            
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'font-caption-sm text-caption-sm text-on-surface-variant mt-1 px-1';
+            timeSpan.textContent = formatTime();
+            
+            wrapper.appendChild(bubble);
+            wrapper.appendChild(timeSpan);
+            chatFeed.appendChild(wrapper);
+            scrollToBottom();
+            return wrapper;
+        }
+
+        function showTypingIndicator() {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex flex-col items-start max-w-[85%] md:max-w-[75%] mt-2 typing-indicator-wrapper';
+            wrapper.id = 'typing-indicator';
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-surface-container-low text-on-surface font-body-md text-body-md rounded-2xl rounded-tl-[4px] px-[16px] py-[12px] shadow-[0_2px_4px_rgba(0,0,0,0.02)] flex items-center h-[48px]';
+            
+            bubble.innerHTML = `
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            
+            wrapper.appendChild(bubble);
+            chatFeed.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        async function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+
+            // Reset input
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            toggleSend();
+
+            appendUserMessage(text);
+            
+            // Add to history
+            conversationHistory.push({
+                role: 'user',
+                parts: [{ text: text }]
+            });
+
+            showTypingIndicator();
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: text,
+                        history: conversationHistory.slice(0, -1) // Exclude the message just added as it will be sent in `message`
+                    })
+                });
+
+                const data = await response.json();
+                hideTypingIndicator();
+                
+                appendBotMessage(marked.parse(data.reply));
+                
+                conversationHistory.push({
+                    role: 'model',
+                    parts: [{ text: data.reply }]
+                });
+            } catch (error) {
+                hideTypingIndicator();
+                appendBotMessage("Something went wrong, please retry.");
+            }
+        }
+
+        // Send via button
+        sendBtn.addEventListener('click', sendMessage);
+
+        // Send via Enter (allow Shift+Enter for newlines)
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (!sendBtn.disabled) {
+                    sendMessage();
+                }
+            }
+        });
+
+        // Attachment handling
+        attachBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            let text = messageInput.value.trim();
+            if (!text) {
+                text = "Please describe this image.";
+            }
+
+            // Reset input
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            toggleSend();
+
+            // Create object URL for local preview
+            const objectUrl = URL.createObjectURL(file);
+            appendUserMessage(text, true, objectUrl);
+
+            // Add text to history but not the image yet for simplicty since vision is stateless here
+            // But if we wanted to maintain it we could. For now vision endpoint is stateless.
+            
+            showTypingIndicator();
+
+            const formData = new FormData();
+            formData.append('image', file);
+            formData.append('message', text);
+
+            try {
+                const response = await fetch('/vision', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                hideTypingIndicator();
+                
+                appendBotMessage(marked.parse(data.reply));
+                
+                // Clear file input
+                fileInput.value = '';
+                
+            } catch (error) {
+                hideTypingIndicator();
+                appendBotMessage("Something went wrong, please retry.");
+            }
+        });
+
+    </script>
+</body>
+</html>
